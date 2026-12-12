@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06CSL78 — Web Programming Lab · One-Page Reference Sheets</title>
+  <style>
+    :root {
+      /* Light Mode (Default) */
+      --bg-primary: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+
+      --accent-primary: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-text: #FFFFFF;
+
+      --border-subtle: #E2E8F0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+      /* Semantic status & diagram tokens */
+      --status-ok-bg: #DCFCE7;
+      --status-ok-text: #166534;
+      --status-warn-bg: #FEF3C7;
+      --status-warn-text: #92400E;
+      --status-err-bg: #FEE2E2;
+      --status-err-text: #991B1B;
+      --code-bg: #F1F5F9;
+      --code-border: #CBD5E1;
+      --svg-node-fill: #EFF6FF;
+      --svg-node-stroke: #2563EB;
+      --svg-muted-fill: #F1F5F9;
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode */
+      --bg-primary: #0B0F19;
+      --bg-surface: #131B2E;
+      --bg-subtle: #1E293B;
+
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+
+      --accent-primary: #60A5FA;
+      --accent-hover: #93C5FD;
+      --accent-text: #0B0F19;
+
+      --border-subtle: #1E293B;
+      --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.35);
+
+      --status-ok-bg: rgba(34, 197, 94, 0.16);
+      --status-ok-text: #86EFAC;
+      --status-warn-bg: rgba(245, 158, 11, 0.16);
+      --status-warn-text: #FCD34D;
+      --status-err-bg: rgba(239, 68, 68, 0.16);
+      --status-err-text: #FCA5A5;
+      --code-bg: #0F172A;
+      --code-border: #334155;
+      --svg-node-fill: #1E293B;
+      --svg-node-stroke: #60A5FA;
+      --svg-muted-fill: #0F172A;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.625rem 1rem;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      flex-shrink: 0;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background-color: var(--accent-primary);
+      color: var(--accent-text);
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: var(--accent-text);
+      border-color: var(--accent-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-label-desktop {
+      display: none;
+    }
+
+    /* App Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 1400px;
+      margin: 0 auto;
+      gap: 1.25rem;
+      padding: 1rem;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      display: none;
+    }
+
+    .mobile-toc-panel {
+      display: none;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.75rem;
+      margin: 0.75rem 1rem 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mobile-toc-panel.open {
+      display: block;
+    }
+
+    .toc-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin: 0 0 0.5rem 0.5rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease;
+    }
+
+    .toc-link:hover, .toc-link.active {
+      background-color: var(--bg-subtle);
+      color: var(--accent-primary);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-ok { background-color: #22C55E; }
+    .dot-warn { background-color: #F59E0B; }
+    .dot-err { background-color: #EF4444; }
+
+    /* Experiment One-Page Sheet */
+    .sheets-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      min-width: 0;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .experiment-sheet {
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .sheet-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .sheet-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .prog-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background-color: var(--accent-primary);
+      color: var(--accent-text);
+    }
+
+    .course-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .status-ok { background-color: var(--status-ok-bg); color: var(--status-ok-text); }
+    .status-warn { background-color: var(--status-warn-bg); color: var(--status-warn-text); }
+    .status-err { background-color: var(--status-err-bg); color: var(--status-err-text); }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .section-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      min-width: 0;
+    }
+
+    .section-box h3 {
+      margin: 0 0 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-primary);
+    }
+
+    .section-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .section-box ul, .section-box ol {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .section-box li + li {
+      margin-top: 0.25rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82em;
+      background-color: var(--code-bg);
+      border: 1px solid var(--code-border);
+      padding: 0.08rem 0.3rem;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+
+    pre {
+      margin: 0.45rem 0 0;
+      padding: 0.65rem 0.75rem;
+      background-color: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text-primary);
+    }
+
+    /* SVG Diagram Container */
+    .diagram-wrap {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.5rem;
+      margin-top: 0.35rem;
+      overflow: hidden;
+    }
+
+    .diagram-wrap svg {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .diagram-caption {
+      margin-top: 0.4rem !important;
+      font-size: 0.8rem !important;
+      color: var(--text-secondary) !important;
+      font-style: italic;
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 0.4rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    table.obs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background-color: var(--bg-surface);
+    }
+
+    table.obs-table th, table.obs-table td {
+      padding: 0.4rem 0.55rem;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.obs-table th {
+      background-color: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    table.obs-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .result-line {
+      margin-top: 0.55rem !important;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: 0.86rem !important;
+    }
+
+    /* Tablet & Desktop Enhancements */
+    @media (min-width: 768px) {
+      .btn-label-desktop {
+        display: inline;
+      }
+      .sheet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .span-2 {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-menu-btn, .mobile-toc-panel {
+        display: none !important;
+      }
+      .layout {
+        grid-template-columns: 270px minmax(0, 1fr);
+        align-items: start;
+        padding: 1.25rem 1.5rem;
+      }
+      .sidebar {
+        display: block;
+        position: sticky;
+        top: 76px;
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        padding: 0.85rem 0.65rem;
+        box-shadow: var(--shadow-sm);
+      }
+    }
+
+    /* Print / A4 One-Page-Per-Experiment */
+    @media print {
+      @page {
+        size: A4;
+        margin: 8mm 10mm;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 10pt;
+      }
+      :root, [data-theme="dark"] {
+        --bg-primary: #FFFFFF;
+        --bg-surface: #FFFFFF;
+        --bg-subtle: #F8FAFC;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --accent-primary: #1D4ED8;
+        --accent-text: #FFFFFF;
+        --border-subtle: #CBD5E1;
+        --code-bg: #F8FAFC;
+        --code-border: #CBD5E1;
+        --svg-node-fill: #EFF6FF;
+        --svg-node-stroke: #1D4ED8;
+        --svg-muted-fill: #F1F5F9;
+      }
+      .topbar, .sidebar, .mobile-toc-panel {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+        padding: 0;
+        max-width: none;
+      }
+      .sheets-container {
+        display: block;
+      }
+      .experiment-sheet {
+        page-break-after: always;
+        break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #94A3B8;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin: 0;
+        gap: 6px;
+      }
+      .experiment-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .sheet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px;
+      }
+      .span-2 {
+        grid-column: 1 / -1 !important;
+      }
+      .section-box {
+        padding: 6px 8px;
+      }
+      .section-box p, .section-box li, table.obs-table {
+        font-size: 8.5pt;
+        line-height: 1.35;
+      }
+      pre {
+        font-size: 7.5pt;
+        padding: 4px 6px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .diagram-wrap svg {
+        max-height: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <button class="btn mobile-menu-btn" id="mobileTocBtn" type="button" aria-expanded="false" aria-controls="mobileTocPanel" aria-label="Toggle experiment navigation">
+        ☰
+      </button>
+      <span class="brand-badge">06CSL78</span>
+      <span class="brand-title">Web Programming Lab · 1-Page Study Sheets</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" id="themeToggle" type="button" aria-label="Toggle dark and light mode">
+        <span id="themeIcon">🌙</span>
+        <span class="btn-label-desktop" id="themeLabel">Dark</span>
+      </button>
+      <button class="btn btn-primary" id="printBtn" type="button" aria-label="Print or save as PDF">
+        <span>🖨️</span>
+        <span class="btn-label-desktop">Print / PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-toc-panel" id="mobileTocPanel" aria-label="Mobile experiment quick jump">
+    <p class="toc-title">Jump to Experiment (14)</p>
+    <ul class="toc-list" id="mobileTocList"></ul>
+  </nav>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Experiment table of contents">
+      <p class="toc-title">Experiments (06CSL78)</p>
+      <ul class="toc-list" id="desktopTocList"></ul>
+    </aside>
+
+    <main class="sheets-container" id="sheetsContainer">
+
+      <!-- PROGRAM 1 -->
+      <article class="card experiment-sheet" id="prog-1" data-toc="P1 · XHTML &amp; External CSS" data-status="ok">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 1</span>
+              <span class="course-tag">06CSL78 · XHTML + CSS</span>
+            </div>
+            <h2 class="sheet-title">XHTML Document with External Style Sheet, Lists, Table &amp; Span</h2>
+          </div>
+          <span class="status-pill status-ok">Executed Successfully</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Develop and demonstrate an XHTML 1.1 document (<code>lab1.html</code>) styled with an external CSS file (<code>style.css</code>) illustrating ordered lists, tables, borders, padding, colors, and the <code>&lt;span&gt;</code> tag.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>XHTML 1.1 Prologue:</strong> Begins with <code>&lt;?xml version="1.0"?&gt;</code>, XHTML 1.1 <code>&lt;!DOCTYPE&gt;</code>, and <code>&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;</code>.</li>
+              <li><strong>External CSS:</strong> Linked via <code>&lt;link rel="stylesheet" type="text/css" href="style.css" /&gt;</code> inside <code>&lt;head&gt;</code>.</li>
+              <li><strong>Tables &amp; Lists:</strong> <code>&lt;table&gt;</code> uses <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>, and <code>border</code>; <code>&lt;ol&gt;</code> styled with <code>list-style-type: lower-roman</code>.</li>
+              <li><strong>Span:</strong> Inline container <code>&lt;span&gt;</code> groups text for targeted styling without line breaks.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>Architecture / DOM Flow</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XHTML and external CSS linking flow">
+                <rect x="8" y="14" width="115" height="44" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="65" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">style.css</text>
+                <text x="65" y="49" text-anchor="middle" font-size="9" fill="var(--text-secondary)">td, th, table, span, ol</text>
+
+                <rect x="8" y="84" width="115" height="46" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="65" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">lab1.html</text>
+                <text x="65" y="119" text-anchor="middle" font-size="9" fill="var(--text-secondary)">XHTML 1.1 + &lt;link&gt;</text>
+
+                <line x1="123" y1="36" x2="178" y2="66" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <line x1="123" y1="107" x2="178" y2="76" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+
+                <rect x="180" y="42" width="105" height="58" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="232" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">Browser Engine</text>
+                <text x="232" y="79" text-anchor="middle" font-size="9" fill="var(--text-secondary)">DOM + CSSOM</text>
+                <text x="232" y="92" text-anchor="middle" font-size="9" fill="var(--text-secondary)">Cascade</text>
+
+                <line x1="285" y1="71" x2="310" y2="71" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="310,67 318,71 310,75" fill="var(--svg-node-stroke)"/>
+
+                <rect x="318" y="20" width="94" height="104" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="365" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Rendered Page</text>
+                <text x="365" y="56" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">• h1, h2, p</text>
+                <text x="365" y="70" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">• 4-row Table</text>
+                <text x="365" y="84" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">• Roman &lt;ol&gt;</text>
+                <text x="365" y="98" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">• Pink &lt;span&gt;</text>
+              </svg>
+            </div>
+            <p class="diagram-caption"><code>lab1.html</code> imports <code>style.css</code> via <code>&lt;link&gt;</code>; the browser merges DOM nodes with CSS rules.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li>Create <code>style.css</code>: set <code>body</code> background <code>rgb(200,255,205)</code>, <code>table</code> outset border + <code>rgb(100,255,105)</code>, <code>td</code> padding <code>0.5cm</code>, <code>li</code> <code>lower-roman</code>, and <code>span</code> (29pt, blue, pink bg, bold italic).</li>
+              <li>Create <code>lab1.html</code> with XHTML 1.1 header, link <code>style.css</code>, add <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;p&gt;</code>, a <code>table</code> (Name &amp; Email), <code>&lt;hr&gt;</code>, 3-item <code>&lt;ol&gt;</code>, and <code>&lt;p&gt;</code> with two <code>&lt;span&gt;</code> blocks.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <div class="table-wrap">
+              <table class="obs-table">
+                <thead><tr><th>Element</th><th>Rendered Output (Chromium 153)</th></tr></thead>
+                <tbody>
+                  <tr><td>Table (4 rows)</td><td>Dr. HNS (<code>abc@pes.edu</code>), Dr. MKV (<code>xyz@rediffmail.com</code>), Dr. GTR (<code>aaa@yahoo.co.in</code>), Dr. MVS (<code>bbb@hotmail.com</code>)</td></tr>
+                  <tr><td>Ordered List</td><td><code>i. Gowtham</code>, <code>ii. Gowrav</code>, <code>iii. Gopalakrishna</code></td></tr>
+                  <tr><td>Span Text</td><td>Bold italic 29pt blue text on pink background</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="result-line"><strong>Result:</strong> Executed successfully with zero console/page errors; all CSS rules applied.</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 2 -->
+      <article class="card experiment-sheet" id="prog-2" data-toc="P2 · JS Fibonacci &amp; Squares" data-status="ok">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 2</span>
+              <span class="course-tag">06CSL78 · JavaScript Loops</span>
+            </div>
+            <h2 class="sheet-title">First <em>n</em> Fibonacci Numbers &amp; Squares Table using JavaScript</h2>
+          </div>
+          <span class="status-pill status-ok">Executed Successfully</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Develop XHTML documents with embedded JavaScript using <code>prompt()</code> to (a) print the first <em>n</em> Fibonacci numbers (<code>lab2a.html</code>) and (b) display numbers 1 to <em>n</em> and their squares via <code>alert()</code> (<code>lab2b.html</code>).</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>Client-Side JS:</strong> Dynamically typed scripting language embedded via <code>&lt;script type="text/javascript"&gt;</code>.</li>
+              <li><strong>I/O Methods:</strong> <code>prompt(msg, default)</code> captures string input; <code>document.write()</code> writes HTML; <code>alert()</code> shows a modal dialog.</li>
+              <li><strong>Fibonacci Recurrence:</strong> $F_k = F_{k-1} + F_{k-2}$ starting from <code>fib1 = 0</code>, <code>fib2 = 1</code>.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>Execution Flow</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Program 2 Fibonacci and Squares flowchart">
+                <rect x="10" y="45" width="82" height="44" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="51" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">body onload</text>
+                <text x="51" y="79" text-anchor="middle" font-size="9" fill="var(--text-secondary)">prompt("Enter N")</text>
+
+                <line x1="92" y1="60" x2="132" y2="34" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <line x1="92" y1="74" x2="132" y2="100" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+
+                <rect x="134" y="10" width="135" height="48" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="201" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">2a: fib() Loop (0..n-1)</text>
+                <text x="201" y="44" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">fib = fib1 + fib2</text>
+
+                <rect x="134" y="76" width="135" height="48" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="201" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">2b: sqr() Loop (1..n)</text>
+                <text x="201" y="110" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">msgstr += i + "---&gt;" + i*i</text>
+
+                <line x1="269" y1="34" x2="300" y2="34" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <line x1="269" y1="100" x2="300" y2="100" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+
+                <rect x="302" y="14" width="108" height="40" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="356" y="38" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">document.write()</text>
+
+                <rect x="302" y="80" width="108" height="40" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="356" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">alert(msgstr)</text>
+              </svg>
+            </div>
+            <p class="diagram-caption">Both scripts trigger on <code>&lt;body onload&gt;</code>, read <code>n</code> via <code>prompt()</code>, and iterate with a <code>for</code> loop.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li><strong>2a (<code>fib()</code>):</strong> Print <code>fib1=0</code> and <code>fib2=1</code> via <code>document.write("&lt;h2&gt;...")</code>; loop <code>i=0</code> to <code>n-1</code> computing <code>fib=fib1+fib2</code> and shifting values.</li>
+              <li><strong>2b (<code>sqr()</code>):</strong> Initialize header string <code>msgstr</code>; loop <code>i=1</code> to <code>n</code> appending <code>i+"-------&gt;"+i*i+"\n"</code>; display with <code>alert(msgstr)</code>.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <pre>2a: prompt("Enter N: ") -> 8
+Page output: 0  1  1  2  3  5  8  13  21  34
+
+2b: prompt("Enter N: ") -> 5
+alert() output:
+The square of numbers from 1 to 5 is:
+1------->1
+2------->4
+3------->9
+4------->16
+5------->25</pre>
+            <p class="result-line"><strong>Result:</strong> Both executed cleanly. Note: <code>lab2a.html</code> prints <code>0, 1</code> before the <code>n</code>-iteration loop, yielding $n+2$ values (10 values for $N=8$).</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 3 -->
+      <article class="card experiment-sheet" id="prog-3" data-toc="P3 · Left Vowel &amp; Reverse" data-status="ok">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 3</span>
+              <span class="course-tag">06CSL78 · JS Functions</span>
+            </div>
+            <h2 class="sheet-title">Left-Most Vowel Position &amp; Digit Reversal using JS Functions</h2>
+          </div>
+          <span class="status-pill status-ok">Executed Successfully</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Develop XHTML files with JavaScript functions to (a) find the 1-based position of the left-most vowel in a string (<code>lab3a.html</code>) and (b) reverse the digits of a given number (<code>lab3b.html</code>).</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>String Indexing:</strong> Characters are accessed via <code>n[i]</code> from <code>0</code> to <code>n.length - 1</code>; 1-based position is <code>i + 1</code>.</li>
+              <li><strong>Switch Fallthrough:</strong> Cases <code>'a'</code>, <code>'e'</code>, <code>'i'</code>, <code>'o'</code>, <code>'u'</code> fall through to a single <code>alert()</code> and set <code>flag = 1</code> to stop early.</li>
+              <li><strong>Arithmetic Reversal:</strong> Scanning right-to-left (<code>i = n.length - 1</code> down to <code>0</code>), <code>str = str * 10 + Number(n[i])</code> builds the reversed integer.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>Algorithm Flow</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Program 3 left-most vowel and reverse number logic">
+                <rect x="8" y="10" width="194" height="54" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="105" y="27" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">3a: vovel() — Left-to-Right</text>
+                <text x="105" y="42" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">for (i=0; i&lt;n.length &amp;&amp; !flag; i++)</text>
+                <text x="105" y="55" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">switch(n[i]) ∈ {a,e,i,o,u}</text>
+
+                <line x1="202" y1="37" x2="235" y2="37" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="235,33 243,37 235,41" fill="var(--svg-node-stroke)"/>
+
+                <rect x="245" y="12" width="167" height="50" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="328" y="32" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Match: alert(i + 1)</text>
+                <text x="328" y="48" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">!flag: "No Vowels found."</text>
+
+                <rect x="8" y="74" width="194" height="52" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="105" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">3b: rev() — Right-to-Left</text>
+                <text x="105" y="107" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">for (i=n.length-1; i&gt;=0; i--)</text>
+                <text x="105" y="120" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">str = str*10 + Number(n[i])</text>
+
+                <line x1="202" y1="100" x2="235" y2="100" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="235,96 243,100 235,104" fill="var(--svg-node-stroke)"/>
+
+                <rect x="245" y="76" width="167" height="48" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="328" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">alert(str)</text>
+                <text x="328" y="112" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">Numeric (drops leading 0s)</text>
+              </svg>
+            </div>
+            <p class="diagram-caption"><code>vovel()</code> halts on first vowel match; <code>rev()</code> accumulates digits numerically from end to start.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li><strong>3a:</strong> Prompt string <code>n</code>; loop while <code>flag != 1</code>; match lowercase vowels in <code>switch(n[i])</code>; alert <code>i+1</code> or <code>"No Vowels found."</code>.</li>
+              <li><strong>3b:</strong> Prompt number <code>n</code>; initialize <code>str = 0</code>; loop backwards multiplying <code>str</code> by 10 and adding <code>Number(n[i])</code>; alert <code>str</code>.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <div class="table-wrap">
+              <table class="obs-table">
+                <thead><tr><th>Program</th><th>Prompt Input</th><th><code>alert()</code> Output</th></tr></thead>
+                <tbody>
+                  <tr><td>3a (Run 1)</td><td><code>programming</code></td><td><code>The left most vowel is present in the position: 3</code></td></tr>
+                  <tr><td>3a (Run 2)</td><td><code>rhythm</code></td><td><code>No Vowels found.</code></td></tr>
+                  <tr><td>3b (Run 1)</td><td><code>12345</code></td><td><code>54321</code></td></tr>
+                  <tr><td>3b (Run 2)</td><td><code>1200</code></td><td><code>21</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="result-line"><strong>Result:</strong> Executed successfully. Trailing zeros in <code>1200</code> become leading zeros and are omitted in numeric output (<code>21</code>).</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 4 -->
+      <article class="card experiment-sheet" id="prog-4" data-toc="P4 · USN &amp; Sem RegEx" data-status="ok">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 4</span>
+              <span class="course-tag">06CSL78 · Events &amp; RegEx</span>
+            </div>
+            <h2 class="sheet-title">USN &amp; Semester Form Validation using JavaScript Regular Expressions</h2>
+          </div>
+          <span class="status-pill status-ok">Executed Successfully</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Validate user-entered VTU USN (<code>lab4a.html</code>) and USN + Semester <code>1–8</code> (<code>lab4b.html</code>) using XHTML form event handlers and JavaScript Regular Expressions.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>Event Handling:</strong> <code>onclick="validate()"</code> on the submit button triggers validation before submission.</li>
+              <li><strong>USN Pattern:</strong> <code>/[1-4][A-Z][A-Z][0-9][0-9][A-z][A-Z][0-9][0-9][0-9]$/</code> (1 digit <code>1–4</code>, 2 letters, 2 digits, 2 letters, 3 digits).</li>
+              <li><strong>Sem Pattern:</strong> <code>/[1-8]/</code> checks for a digit between 1 and 8; <code>$</code> anchors the end of string.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>Validation Pipeline</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="USN and Semester validation pipeline">
+                <rect x="8" y="34" width="96" height="62" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="56" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">HTML Form</text>
+                <text x="56" y="69" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">#usn, #sem</text>
+                <text x="56" y="83" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">onclick="validate()"</text>
+
+                <line x1="104" y1="65" x2="132" y2="65" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="132,61 140,65 132,69" fill="var(--svg-node-stroke)"/>
+
+                <rect x="140" y="16" width="136" height="44" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="208" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">usn.value.match(p1)</text>
+                <text x="208" y="49" text-anchor="middle" font-size="8" fill="var(--text-secondary)">[1-4][A-Z]{2}[0-9]{2}[A-z][A-Z][0-9]{3}$</text>
+
+                <rect x="140" y="72" width="136" height="44" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="208" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">sem.value.match(p2)</text>
+                <text x="208" y="105" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">/[1-8]/ (4b only)</text>
+
+                <line x1="276" y1="38" x2="306" y2="38" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <line x1="276" y1="94" x2="306" y2="94" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+
+                <rect x="308" y="18" width="104" height="40" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="360" y="42" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">Valid / Invalid USN</text>
+
+                <rect x="308" y="74" width="104" height="40" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="360" y="98" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">Valid / Invalid SEM</text>
+              </svg>
+            </div>
+            <p class="diagram-caption">Clicking "Check" runs <code>validate()</code>, matching DOM input values against RegEx patterns and firing <code>alert()</code>.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li>Create form with <code>&lt;input id="usn"&gt;</code> (and <code>id="sem"</code> in 4b) plus <code>&lt;input type="submit" value="Check" onclick="validate()"/&gt;</code>.</li>
+              <li>In <code>validate()</code>, fetch elements via <code>document.getElementById()</code> and test <code>!val.match(pattern)</code> to alert valid/invalid messages.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <div class="table-wrap">
+              <table class="obs-table">
+                <thead><tr><th>Prog</th><th>Test Input</th><th><code>alert()</code> Dialog Output</th></tr></thead>
+                <tbody>
+                  <tr><td>4a</td><td>USN: <code>1PI06CS001</code></td><td><code>Valid USN</code></td></tr>
+                  <tr><td>4a</td><td>USN: <code>1pi06cs001</code> / <code>5AB12CD345</code></td><td><code>Invalid USN</code></td></tr>
+                  <tr><td>4b</td><td>USN: <code>1PI06CS001</code>, SEM: <code>5</code></td><td><code>Valid USN</code>, <code>Valid SEM</code></td></tr>
+                  <tr><td>4b</td><td>USN: <code>1PI06CS001</code>, SEM: <code>9</code></td><td><code>Valid USN</code>, <code>Invalid SEM</code></td></tr>
+                  <tr><td>4b</td><td>USN: <code>1pi06cs001</code>, SEM: <code>0</code></td><td><code>Invalid USN</code>, <code>Invalid SEM</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="result-line"><strong>Result:</strong> Executed successfully across all test cases in Chromium.</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 5 -->
+      <article class="card experiment-sheet" id="prog-5" data-toc="P5 · Stacked Paragraphs (z-index)" data-status="warn">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 5</span>
+              <span class="course-tag">06CSL78 · CSS Positioning &amp; DOM</span>
+            </div>
+            <h2 class="sheet-title">Dynamic Stacking of Paragraphs using <code>z-index</code> &amp; Mouse Events</h2>
+          </div>
+          <span class="status-pill status-warn">Runtime Errors (Manual Bug)</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Create an XHTML document with 3 overlapping paragraphs that (a) rise to top visibility on <code>onmouseover</code> (<code>lab5a</code>) and (b) return to their original stacking order on <code>onmouseout</code> (<code>lab5b</code>).</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>Absolute Positioning:</strong> <code>position: absolute</code> with staggered <code>top</code>/<code>left</code> offsets exposes edges of stacked elements.</li>
+              <li><strong><code>z-index</code>:</strong> Controls vertical stacking order (higher value renders in front).</li>
+              <li><strong>Manual Bug (<code>var top</code>):</strong> In browsers, <code>window.top</code> is a read-only reference to the topmost window. Assigning <code>var top="a1"</code> fails silently in non-strict mode, so <code>document.getElementById(top)</code> evaluates <code>getElementById(window)</code> → <code>null</code>.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>Layering &amp; Stacking Diagram</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three stacked paragraphs with z-index">
+                <rect x="20" y="10" width="160" height="58" rx="4" fill="#EF4444" fill-opacity="0.85" stroke="#991B1B" stroke-width="1.5"/>
+                <text x="32" y="28" font-size="10" font-weight="700" fill="#FFFFFF">a1 (.box1) 0,0 · z:0</text>
+
+                <rect x="65" y="36" width="160" height="58" rx="4" fill="#2563EB" fill-opacity="0.88" stroke="#1E40AF" stroke-width="1.5"/>
+                <text x="77" y="54" font-size="10" font-weight="700" fill="#FFFFFF">a2 (.box2) 100,50 · z:0/1</text>
+
+                <rect x="110" y="62" width="160" height="58" rx="4" fill="#EAB308" fill-opacity="0.92" stroke="#854D0E" stroke-width="1.5"/>
+                <text x="122" y="82" font-size="10" font-weight="700" fill="#0F172A">a3 (.box3) 200,100 · z:0/2</text>
+
+                <rect x="292" y="16" width="120" height="98" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="352" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Intended Events</text>
+                <text x="352" y="54" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">mouseover → toTop()</text>
+                <text x="352" y="68" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">newTop.zIndex = "10"</text>
+                <text x="352" y="86" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">5b mouseout →</text>
+                <text x="352" y="100" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">orignal() [0, 1, 2]</text>
+              </svg>
+            </div>
+            <p class="diagram-caption">Three staggered boxes (<code>a1</code>, <code>a2</code>, <code>a3</code>) expose clickable strips to trigger <code>toTop()</code> and <code>orignal()</code>.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li>Define <code>.box1</code>, <code>.box2</code>, <code>.box3</code> with <code>position:absolute</code> and offsets <code>(0,0)</code>, <code>(50,100)</code>, <code>(100,200)</code>.</li>
+              <li><code>toTop(newTop)</code> resets <code>top</code>'s <code>zIndex</code> to <code>"0"</code> and raises <code>newTop</code> to <code>"10"</code>.</li>
+              <li><code>lab5b.js</code> adds <code>orignal()</code> on <code>onmouseout</code> to restore <code>a1:0, a2:1, a3:2</code>.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <pre>5a initial &amp; after mouseover(a1/a2/a3): z-index = 0, 0, 0
+5b initial &amp; after mouseover(a1/a2/a3): z-index = 0, 1, 2
+Browser Error (4x in both 5a &amp; 5b):
+Cannot read properties of null (reading 'style')</pre>
+            <p class="result-line"><strong>Result:</strong> Unmodified manual code raised 4 runtime errors on mouseover and stacking did not change (renaming <code>var top</code> fixes it).</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 6 -->
+      <article class="card experiment-sheet" id="prog-6" data-toc="P6 · XML + CSS &amp; XSLT" data-status="ok">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 6</span>
+              <span class="course-tag">06CSL78 · XML / CSS / XSLT</span>
+            </div>
+            <h2 class="sheet-title">XML Student Records Styled with CSS &amp; Transformed via XSLT</h2>
+          </div>
+          <span class="status-pill status-ok">Executed Successfully</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Design an XML document storing VTU student details (USN, Name, College, Branch, YOJ, Email) for 3 students displayed with CSS (<code>6a.xml</code> + <code>6a.css</code>), and transform one student element using XSLT (<code>6b.xml</code> + <code>6b.xsl</code>).</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>XML:</strong> Extensible Markup Language defines custom semantic tags for structured data exchange.</li>
+              <li><strong>XML + CSS:</strong> Linked via <code>&lt;?xml-stylesheet type="text/css" href="6a.css"?&gt;</code>; CSS styles custom tag names directly.</li>
+              <li><strong>XSLT:</strong> Transforms XML into XHTML using <code>&lt;xsl:template match="VTU"&gt;</code> and <code>&lt;xsl:value-of select="..."/&gt;</code>.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>Transformation Pipeline</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XML with CSS and XSLT pipelines">
+                <rect x="8" y="10" width="120" height="46" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="68" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">6a.xml + 6a.css</text>
+                <text x="68" y="44" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">3 &lt;VTU&gt; elements</text>
+
+                <line x1="128" y1="33" x2="180" y2="33" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="180,29 188,33 180,37" fill="var(--svg-node-stroke)"/>
+
+                <rect x="190" y="10" width="222" height="46" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="301" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Direct Browser Rendering</text>
+                <text x="301" y="44" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">Styled tags: Amar, asha, Bhavya</text>
+
+                <rect x="8" y="72" width="120" height="48" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="68" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">6b.xml + 6b.xsl</text>
+                <text x="68" y="107" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">1 &lt;VTU&gt; + XSL template</text>
+
+                <line x1="128" y1="96" x2="162" y2="96" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="162,92 170,96 162,100" fill="var(--svg-node-stroke)"/>
+
+                <rect x="172" y="72" width="108" height="48" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="226" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">XSLTProcessor</text>
+                <text x="226" y="107" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">libxslt (XSLT 1.0)</text>
+
+                <line x1="280" y1="96" x2="304" y2="96" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="304,92 312,96 304,100" fill="var(--svg-node-stroke)"/>
+
+                <rect x="314" y="72" width="98" height="48" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="363" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">XHTML Output</text>
+                <text x="363" y="107" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">&lt;h2&gt; + &lt;span&gt;</text>
+              </svg>
+            </div>
+            <p class="diagram-caption"><code>6a.xml</code> renders directly with CSS; <code>6b.xml</code> is transformed by <code>6b.xsl</code> into XHTML.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li><strong>6a:</strong> Create <code>&lt;students&gt;</code> with 3 <code>&lt;VTU&gt;</code> records; style <code>USN</code> (green bg), <code>name</code> (39pt blue), <code>college</code> (pink), <code>branch</code> (red), <code>YOJ</code>, and <code>email</code> (green) in <code>6a.css</code>.</li>
+              <li><strong>6b:</strong> Create <code>6b.xml</code> for <code>1PI06ISE</code> (Amar) and <code>6b.xsl</code> outputting <code>&lt;h2&gt;VTU Student Description&lt;/h2&gt;</code> with labeled fields.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <pre>6a (Chromium): Styled cards for 1PI06ISIS001 (Amar), 1PI06ISIS002 (asha), 1PI06ISIS003 (Bhavya) — 0 errors.
+6b Browser Run: Warning (xmlParsePITarget: invalid name prefix 'xml' due to &lt;?xml:stylesheet?&gt; colon).
+6b XSLTProcessor (PHP 8.3.6): Produces valid XHTML:
+&lt;h2&gt; VTU Student Description &lt;/h2&gt;
+USN: 1PI06ISE | Name: Amar | College: PESIT | Branch: ISE | Year of Join: 2006 | E-Mail: amar@gmail.com</pre>
+            <p class="result-line"><strong>Result:</strong> 6a rendered cleanly; 6b transformed via XSLTProcessor (browser warned on <code>xml:stylesheet</code> colon typo in manual).</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 7 -->
+      <article class="card experiment-sheet" id="prog-7" data-toc="P7 · Perl CGI Server &amp; UNIX" data-status="err">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 7</span>
+              <span class="course-tag">06CSL78 · Perl CGI</span>
+            </div>
+            <h2 class="sheet-title">Server Environment Info &amp; UNIX Command Execution via Perl CGI</h2>
+          </div>
+          <span class="status-pill status-err">Execution Unsuccessful</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Write Perl CGI scripts to (a) display server details from <code>%ENV</code> (<code>7a.pl</code>) and (b) accept a UNIX command from an HTML form and execute it (<code>7b.html</code> + <code>7b.pl</code>).</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>Perl Sigils:</strong> <code>$</code> scalar, <code>@</code> array, <code>%</code> hash, <code>&amp;</code> subroutine, <code>*</code> typeglob.</li>
+              <li><strong>CGI Module:</strong> <code>use CGI ':standard';</code> supplies <code>param()</code>; HTTP header requires <code>content-type:text/html\n\n</code>.</li>
+              <li><strong>Environment &amp; Shell:</strong> <code>%ENV</code> stores <code>SERVER_NAME</code>, <code>SERVER_PORT</code>, <code>SERVER_SOFTWARE</code>, <code>GATEWAY_INTERFACE</code>; <code>system($c)</code> runs OS commands.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>CGI Request-Response Flow</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perl CGI server info and command execution flow">
+                <rect x="8" y="34" width="96" height="62" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="56" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">7b.html Form</text>
+                <text x="56" y="69" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">input name="com"</text>
+                <text x="56" y="83" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">Submit → Server</text>
+
+                <line x1="104" y1="65" x2="136" y2="65" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="136,61 144,65 136,69" fill="var(--svg-node-stroke)"/>
+
+                <rect x="144" y="14" width="132" height="46" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="210" y="33" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">7a.pl (use CGI)</text>
+                <text x="210" y="48" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">Reads $ENV{...}</text>
+
+                <rect x="144" y="70" width="132" height="46" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="210" y="89" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">7b.pl (use CGI)</text>
+                <text x="210" y="104" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">$c=param('com'); system($c)</text>
+
+                <line x1="276" y1="37" x2="306" y2="55" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <line x1="276" y1="93" x2="306" y2="75" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+
+                <rect x="308" y="34" width="104" height="62" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="360" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">CGI Output</text>
+                <text x="360" y="72" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">text/html HTML</text>
+                <text x="360" y="85" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">or cmd stdout</text>
+              </svg>
+            </div>
+            <p class="diagram-caption">Both scripts rely on <code>#!/usr/bin/perl</code> and <code>use CGI ':standard'</code> to emit HTTP headers and HTML.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li><strong>7a.pl:</strong> Print <code>content-type:text/html\n\n</code> and HTML printing 4 <code>$ENV{...}</code> server keys.</li>
+              <li><strong>7b:</strong> Form submits <code>com</code> (manual action points to <code>http://localhost/6b.pl</code>); <code>7b.pl</code> reads <code>param('com')</code> and executes <code>system($c)</code>.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <pre>$ perl 7a.pl   (and $ perl 7b.pl)
+[stderr]
+Can't locate CGI.pm in @INC (you may need to install the CGI module) ... at &lt;src&gt;/7a.pl line 2.
+BEGIN failed--compilation aborted at &lt;src&gt;/7a.pl line 2.
+[exit status 2]</pre>
+            <p class="result-line"><strong>Result:</strong> Unsuccessful in Perl 5.38.2 sandbox (<code>CGI.pm</code> not installed, CPAN blocked). Static <code>7b.html</code> form renders in Chromium.</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 8 -->
+      <article class="card experiment-sheet" id="prog-8" data-toc="P8 · Perl Greeting &amp; Counter" data-status="err">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 8</span>
+              <span class="course-tag">06CSL78 · Perl CGI &amp; File I/O</span>
+            </div>
+            <h2 class="sheet-title">Random Greeting Generator &amp; File-Based Visitor Counter in Perl</h2>
+          </div>
+          <span class="status-pill status-err">Execution Unsuccessful</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Write Perl CGI programs to (a) accept a username and display 1 of 4 random greetings (<code>8a.pl</code>) and (b) track and display total page views using a text file (<code>8b.pl</code>).</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>Random Selection:</strong> <code>@coins</code> stores 4 strings; <code>$random_number = int(rand(4))</code> picks an index <code>0–3</code>.</li>
+              <li><strong>Self-Submitting CGI:</strong> <code>if (param)</code> displays the greeting + Back button; <code>else</code> renders the input form.</li>
+              <li><strong>File Handling:</strong> <code>open(FILE, '&lt;count.txt')</code> reads current count; <code>open(FILE, '&gt;count.txt')</code> overwrites with <code>$count++</code>.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>Program Logic Diagram</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perl random greeting and visitor counter flow">
+                <rect x="8" y="10" width="186" height="52" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="101" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">8a.pl: if(param) / else</text>
+                <text x="101" y="43" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">Else: Form(textfield "name")</text>
+                <text x="101" y="56" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">If: "Hello $cmd, $coins[rand(4)]"</text>
+
+                <rect x="8" y="72" width="130" height="48" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="73" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">count.txt (&lt; read)</text>
+                <text x="73" y="107" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">$count = &lt;FILE&gt;</text>
+
+                <line x1="138" y1="96" x2="174" y2="96" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="174,92 182,96 174,100" fill="var(--svg-node-stroke)"/>
+
+                <rect x="184" y="72" width="96" height="48" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="232" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">$count++</text>
+                <text x="232" y="107" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">&gt; count.txt</text>
+
+                <line x1="280" y1="96" x2="306" y2="96" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="306,92 314,96 306,100" fill="var(--svg-node-stroke)"/>
+
+                <rect x="316" y="72" width="96" height="48" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="364" y="92" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">Display Count</text>
+                <text x="364" y="107" text-anchor="middle" font-size="8" fill="var(--text-secondary)">viewed $count times</text>
+              </svg>
+            </div>
+            <p class="diagram-caption"><code>8a.pl</code> branches on <code>param()</code>; <code>8b.pl</code> performs read-increment-write on <code>count.txt</code>.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li><strong>8a.pl:</strong> Use <code>CGI ':standard'</code> &amp; <code>CGI::Carp</code>; pick <code>$coins[int(rand(4))]</code> when <code>param</code> is set, else output form.</li>
+              <li><strong>8b.pl:</strong> Print header &amp; <code>start_html</code>; read <code>count.txt</code>, increment <code>$count++</code>, write back, print bold count.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <pre>$ perl 8a.pl   (and $ perl 8b.pl)
+[stderr]
+Can't locate CGI.pm in @INC (you may need to install the CGI module) ... at &lt;src&gt;/8a.pl line 2.
+BEGIN failed--compilation aborted at &lt;src&gt;/8a.pl line 2.
+[exit status 2]</pre>
+            <p class="result-line"><strong>Result:</strong> Unsuccessful in Perl 5.38.2 sandbox because <code>CGI.pm</code> is missing and CPAN is unreachable.</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 9 -->
+      <article class="card experiment-sheet" id="prog-9" data-toc="P9 · Perl Digital Clock" data-status="err">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 9</span>
+              <span class="course-tag">06CSL78 · Perl CGI Refresh</span>
+            </div>
+            <h2 class="sheet-title">Server-Time Digital Clock using Perl CGI &amp; HTTP Refresh</h2>
+          </div>
+          <span class="status-pill status-err">Execution Unsuccessful</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Write a Perl CGI program (<code>9.pl</code>) to display a digital clock showing the current server time, refreshing automatically every second.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong><code>Refresh: 1</code> Header:</strong> Tells the browser to re-request the URL every 1 second to update server time.</li>
+              <li><strong><code>localtime(time)</code>:</strong> Returns <code>($sec, $min, $hour, ...)</code> in list context for the server's local clock.</li>
+              <li><strong>CGI Helpers:</strong> <code>start_html(-bgcolor=>"Black", -text=>"white")</code>, <code>br</code>, <code>hr</code>, and <code>end_html</code>.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>Auto-Refresh Loop</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perl CGI digital clock auto-refresh loop">
+                <rect x="14" y="34" width="110" height="56" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="69" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Browser</text>
+                <text x="69" y="72" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">Displays $h:$m:$s</text>
+
+                <line x1="124" y1="48" x2="178" y2="48" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="178,44 186,48 178,52" fill="var(--svg-node-stroke)"/>
+                <text x="155" y="41" text-anchor="middle" font-size="8" fill="var(--text-secondary)">GET /9.pl</text>
+
+                <rect x="188" y="24" width="140" height="76" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="258" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">9.pl (CGI)</text>
+                <text x="258" y="61" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">Refresh: 1\n</text>
+                <text x="258" y="76" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">($s,$m,$h)=localtime(time)</text>
+                <text x="258" y="90" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">HTML: numeric &amp; words</text>
+
+                <line x1="188" y1="78" x2="132" y2="78" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="132,74 124,78 132,82" fill="var(--svg-node-stroke)"/>
+                <text x="155" y="93" text-anchor="middle" font-size="8" fill="var(--text-secondary)">Wait 1s → Reload</text>
+              </svg>
+            </div>
+            <p class="diagram-caption"><code>Refresh: 1</code> triggers a 1-second client-server polling cycle reading <code>localtime(time)</code>.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li>Print <code>"Refresh: 1\n"</code> and <code>"Content-Type: text/html\n\n"</code>.</li>
+              <li>Extract <code>($s,$m,$h)=localtime(time)</code>; print <code>$h:$m:$s</code> and <code>"$h hours $m minutes $s seconds"</code>.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <pre>$ perl 9.pl
+[stderr]
+Can't locate CGI.pm in @INC (you may need to install the CGI module) ... at &lt;src&gt;/9.pl line 2.
+BEGIN failed--compilation aborted at &lt;src&gt;/9.pl line 2.
+[exit status 2]</pre>
+            <p class="result-line"><strong>Result:</strong> Unsuccessful in Perl 5.38.2 sandbox due to missing <code>CGI.pm</code>.</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 10 -->
+      <article class="card experiment-sheet" id="prog-10" data-toc="P10 · Perl DBI + MySQL" data-status="err">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 10</span>
+              <span class="course-tag">06CSL78 · Perl DBI &amp; MySQL</span>
+            </div>
+            <h2 class="sheet-title">Insert &amp; Display Records using Perl, DBI, and MySQL</h2>
+          </div>
+          <span class="status-pill status-err">Execution Unsuccessful</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Write a Perl CGI program (<code>10.pl</code>) using <code>DBI</code> to insert user-entered Name and Age from an HTML form into a MySQL table (<code>stud</code>) and display all rows.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>Perl DBI:</strong> Database Interface connects via <code>DBI-&gt;connect("DBI:mysql:satish","root","ghalige")</code>.</li>
+              <li><strong>Query Lifecycle:</strong> <code>$qh = $dbh-&gt;prepare(SQL)</code> → <code>$qh-&gt;execute()</code> → <code>$qh-&gt;fetchrow()</code> → <code>$qh-&gt;finish()</code> → <code>$dbh-&gt;disconnect()</code>.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>DBI Architecture</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perl DBI and MySQL data flow">
+                <rect x="8" y="32" width="96" height="60" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="56" y="53" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">HTML Form</text>
+                <text x="56" y="68" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">name, age</text>
+                <text x="56" y="81" text-anchor="middle" font-size="8" fill="var(--text-secondary)">(action: 9.pl)</text>
+
+                <line x1="104" y1="62" x2="132" y2="62" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="132,58 140,62 132,66" fill="var(--svg-node-stroke)"/>
+
+                <rect x="142" y="22" width="128" height="80" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="206" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">10.pl (CGI + DBI)</text>
+                <text x="206" y="58" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">1. INSERT INTO stud</text>
+                <text x="206" y="72" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">2. SELECT * FROM stud</text>
+                <text x="206" y="88" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">3. fetchrow() → &lt;table&gt;</text>
+
+                <line x1="270" y1="62" x2="302" y2="62" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="302,58 310,62 302,66" fill="var(--svg-node-stroke)"/>
+
+                <rect x="312" y="32" width="100" height="60" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="362" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">MySQL DB</text>
+                <text x="362" y="70" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">db: satish</text>
+                <text x="362" y="83" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">table: stud</text>
+              </svg>
+            </div>
+            <p class="diagram-caption"><code>10.pl</code> inserts form parameters into <code>satish.stud</code> and renders all rows via <code>fetchrow()</code>.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li>Connect to MySQL <code>satish</code>; read <code>name</code> &amp; <code>age</code> via <code>param()</code>; prepare &amp; execute <code>INSERT</code>.</li>
+              <li>Prepare &amp; execute <code>SELECT * from stud</code>; loop <code>fetchrow()</code> to print HTML table; <code>finish()</code> &amp; <code>disconnect()</code>.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <pre>$ perl 10.pl
+[stderr]
+Can't locate CGI.pm in @INC ... at &lt;src&gt;/10.pl line 4.
+BEGIN failed--compilation aborted at &lt;src&gt;/10.pl line 4.
+[exit status 2]</pre>
+            <p class="result-line"><strong>Result:</strong> Unsuccessful (<code>CGI.pm</code>, <code>DBI</code>, and MySQL server unavailable in sandbox). Static HTML form renders Name, Age, and Submit.</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 11 -->
+      <article class="card experiment-sheet" id="prog-11" data-toc="P11 · PHP Cookie Last Visit" data-status="ok">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 11</span>
+              <span class="course-tag">06CSL78 · PHP Cookies</span>
+            </div>
+            <h2 class="sheet-title">Store &amp; Display Last-Visit Date-Time using a PHP Cookie</h2>
+          </div>
+          <span class="status-pill status-ok">Executed Successfully</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Write a PHP program (<code>11.php</code>) to store the current date-time in a browser cookie (<code>lastVisit</code>) and display the previous visit timestamp on subsequent requests.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>HTTP Cookies:</strong> Small key-value data stored client-side; sent via <code>Set-Cookie</code> header before any HTML body.</li>
+              <li><strong>Expiry Calculation:</strong> <code>$inTwoMonths = 60 * 60 * 24 * 60 + time()</code> sets a 60-day lifetime (5,184,000 s).</li>
+              <li><strong>Reading Cookies:</strong> <code>isset($_COOKIE['lastVisit'])</code> checks if the client returned the cookie.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>Two-Visit Cookie Lifecycle</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PHP cookie two-visit sequence">
+                <rect x="8" y="12" width="188" height="48" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="102" y="30" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Visit 1: GET /11.php (No Cookie)</text>
+                <text x="102" y="46" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">isset($_COOKIE['lastVisit']) == false</text>
+
+                <line x1="196" y1="36" x2="226" y2="36" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="226,32 234,36 226,40" fill="var(--svg-node-stroke)"/>
+
+                <rect x="236" y="12" width="176" height="48" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="324" y="30" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">Set-Cookie: lastVisit=...</text>
+                <text x="324" y="46" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">"You've got some stale cookies!"</text>
+
+                <rect x="8" y="70" width="188" height="48" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <text x="102" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Visit 2: GET /11.php (+ Cookie)</text>
+                <text x="102" y="104" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">isset($_COOKIE['lastVisit']) == true</text>
+
+                <line x1="196" y1="94" x2="226" y2="94" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="226,90 234,94 226,98" fill="var(--svg-node-stroke)"/>
+
+                <rect x="236" y="70" width="176" height="48" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="324" y="88" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">Updates Set-Cookie &amp; Prints:</text>
+                <text x="324" y="104" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">"Your last visit was - 4:10 - 10/30/26"</text>
+              </svg>
+            </div>
+            <p class="diagram-caption">Visit 1 sets <code>lastVisit</code>; Visit 2 sends it back so PHP displays the stored timestamp.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li>Call <code>date_default_timezone_set('Asia/Calcutta')</code> and <code>setcookie('lastVisit', date("G:i - m/d/y"), $inTwoMonths)</code>.</li>
+              <li>Check <code>isset($_COOKIE['lastVisit'])</code> to echo last visit or fallback stale-cookie message.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <pre>Visit 1 (HTTP 200 OK): Set-Cookie: lastVisit=4%3A10%20-%2010%2F30%2F26; Max-Age=5184000
+Body: You've got some stale cookies!
+
+Visit 2 (HTTP 200 OK):
+Body: Your last visit was - 4:10 - 10/30/26</pre>
+            <p class="result-line"><strong>Result:</strong> Executed successfully on PHP 8.3.6. Note: Sandbox PHP rejected <code>'Asia/Calcutta'</code>, so printed time is UTC.</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 12 -->
+      <article class="card experiment-sheet" id="prog-12" data-toc="P12 · PHP Session Counter" data-status="err">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 12</span>
+              <span class="course-tag">06CSL78 · PHP Sessions</span>
+            </div>
+            <h2 class="sheet-title">Page-View Counter using PHP <code>SESSION</code></h2>
+          </div>
+          <span class="status-pill status-err">Execution Unsuccessful</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Write a PHP program (<code>12.php</code>) to store a page-views counter in a PHP <code>SESSION</code>, incrementing and displaying it on each refresh.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>PHP Sessions:</strong> <code>session_start()</code> creates/resumes server-side storage linked to the browser via <code>PHPSESSID</code>.</li>
+              <li><strong><code>$_SESSION</code> Superglobal:</strong> Persists variables across requests for the active user session.</li>
+              <li><strong>Legacy Function:</strong> <code>session_register("count")</code> was deprecated in PHP 5.3 and removed in PHP 5.4+.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>Session State Flow</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PHP session counter flow and fatal error">
+                <rect x="8" y="30" width="110" height="58" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="63" y="51" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">session_start()</text>
+                <text x="63" y="67" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">Sets PHPSESSID</text>
+                <text x="63" y="80" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">cookie</text>
+
+                <line x1="118" y1="59" x2="146" y2="59" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <polygon points="146,55 154,59 146,63" fill="var(--svg-node-stroke)"/>
+
+                <rect x="156" y="30" width="124" height="58" rx="6" fill="var(--status-err-bg)" stroke="var(--status-err-text)" stroke-width="1.5"/>
+                <text x="218" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--status-err-text)">session_register()</text>
+                <text x="218" y="66" text-anchor="middle" font-size="8.5" fill="var(--status-err-text)">Line 3: Fatal Error</text>
+                <text x="218" y="79" text-anchor="middle" font-size="8" fill="var(--status-err-text)">Undefined in PHP 8.3</text>
+
+                <line x1="280" y1="59" x2="306" y2="59" stroke="var(--border-subtle)" stroke-dasharray="3,3" stroke-width="1.5"/>
+
+                <rect x="308" y="30" width="104" height="58" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-dasharray="3,3" stroke-width="1.5"/>
+                <text x="360" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-secondary)">Intended:</text>
+                <text x="360" y="67" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">$_SESSION["count"]++</text>
+                <text x="360" y="80" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">(Unreached)</text>
+              </svg>
+            </div>
+            <p class="diagram-caption"><code>session_start()</code> issues <code>PHPSESSID</code>, then execution halts at removed <code>session_register()</code>.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li>Start session with <code>session_start()</code>; manual calls <code>session_register("count")</code>.</li>
+              <li>Initialize <code>$_SESSION["count"] = 0</code> if unset, else increment <code>$_SESSION["count"]++</code> and print count.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <pre>HTTP/1.0 500 Internal Server Error
+Set-Cookie: PHPSESSID=2fa54cq0sglc68kovot6pn23lg; path=/
+[Server Log]: PHP Fatal error: Uncaught Error: Call to undefined function session_register() in &lt;src&gt;/12.php:3</pre>
+            <p class="result-line"><strong>Result:</strong> Unsuccessful on PHP 8.3.6 because <code>session_register()</code> no longer exists (removing line 3 fixes it).</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 13 -->
+      <article class="card experiment-sheet" id="prog-13" data-toc="P13 · PHP + MySQL Contacts" data-status="err">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 13</span>
+              <span class="course-tag">06CSL78 · PHP + MySQL</span>
+            </div>
+            <h2 class="sheet-title">Store &amp; Search Contact Form Data in MySQL using PHP</h2>
+          </div>
+          <span class="status-pill status-err">Execution Unsuccessful</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Create an XHTML form for Name, Address Line 1, Address Line 2, and E-mail; insert values into MySQL (<code>13a.php</code>) and search/display records by Name (<code>13b.html</code> + <code>13b.php</code>).</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>Self-Posting Form:</strong> <code>13a.php</code> uses <code>$_SERVER['PHP_SELF']</code> and <code>$_POST</code> to both render and process the form.</li>
+              <li><strong>SQL Search:</strong> <code>SELECT * FROM contact WHERE name like '%$n%'</code> matches partial names.</li>
+              <li><strong>Deprecated API:</strong> <code>mysql_connect()</code> / <code>mysql_query()</code> were removed in PHP 7.0+ (replaced by <code>mysqli</code> / <code>PDO</code>).</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>Two-Script CRUD Flow</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PHP MySQL contact insert and search architecture">
+                <rect x="8" y="10" width="150" height="48" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="83" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">13a.php (POST to Self)</text>
+                <text x="83" y="45" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">name, add1, add2, email</text>
+
+                <rect x="8" y="70" width="150" height="48" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="83" y="89" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">13b.html → 13b.php</text>
+                <text x="83" y="105" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">Search name → &lt;table&gt;</text>
+
+                <line x1="158" y1="34" x2="210" y2="54" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <line x1="158" y1="94" x2="210" y2="74" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+
+                <rect x="212" y="34" width="94" height="58" rx="6" fill="var(--status-err-bg)" stroke="var(--status-err-text)" stroke-width="1.5"/>
+                <text x="259" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="var(--status-err-text)">mysql_connect()</text>
+                <text x="259" y="71" text-anchor="middle" font-size="8" fill="var(--status-err-text)">Fatal Error</text>
+                <text x="259" y="83" text-anchor="middle" font-size="8" fill="var(--status-err-text)">(PHP 8.3.6)</text>
+
+                <line x1="306" y1="63" x2="326" y2="63" stroke="var(--border-subtle)" stroke-dasharray="3,3" stroke-width="1.5"/>
+
+                <rect x="328" y="34" width="84" height="58" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-dasharray="3,3" stroke-width="1.5"/>
+                <text x="370" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-secondary)">MySQL</text>
+                <text x="370" y="71" text-anchor="middle" font-size="8" fill="var(--text-secondary)">satish.contact</text>
+                <text x="370" y="83" text-anchor="middle" font-size="8" fill="var(--text-secondary)">(Not present)</text>
+              </svg>
+            </div>
+            <p class="diagram-caption"><code>13a.php</code> inserts contacts; <code>13b.php</code> queries by name. Both halt at <code>mysql_connect()</code>.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li><strong>13a.php:</strong> Connect to <code>satish</code>; if <code>$nme != "" &amp;&amp; $ad1 != ""</code>, execute <code>INSERT INTO contact VALUES(...)</code>.</li>
+              <li><strong>13b:</strong> Submit <code>name</code> from <code>13b.html</code>; query <code>LIKE '%$n%'</code> and render 4-column HTML table.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <pre>GET /13a.php, POST /13a.php, POST /13b.php → HTTP/1.0 500 Internal Server Error
+[Server Log]: PHP Fatal error: Uncaught Error: Call to undefined function mysql_connect()
+  in &lt;src&gt;/13a.php:5 and &lt;src&gt;/13b.php:7</pre>
+            <p class="result-line"><strong>Result:</strong> Unsuccessful on PHP 8.3.6 (<code>mysql_*</code> removed, no MySQL server). Static <code>13b.html</code> search form renders.</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- PROGRAM 14 -->
+      <article class="card experiment-sheet" id="prog-14" data-toc="P14 · PHP + MySQL Books" data-status="err">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-kicker">
+              <span class="prog-num">Program 14</span>
+              <span class="course-tag">06CSL78 · PHP + MySQL</span>
+            </div>
+            <h2 class="sheet-title">Book Information Storage &amp; Title Search using PHP &amp; MySQL</h2>
+          </div>
+          <span class="status-pill status-err">Execution Unsuccessful</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="section-box span-2">
+            <h3>Aim</h3>
+            <p>Develop HTML/PHP/MySQL pages to accept book details (Accession No, Title, Author, Edition, Publication), store them (<code>14a.html</code> + <code>14a.php</code>), and search by Title (<code>14b.html</code> + <code>14b.php</code>).</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Theory &amp; Viva Key Points</h3>
+            <ul>
+              <li><strong>Plain-Text Output:</strong> Both PHP scripts send <code>header('content-type:text/plain')</code> and format rows with tabs (<code>\t</code>).</li>
+              <li><strong><code>do...while</code> Fetch:</strong> Checks <code>empty($row)</code> first for <code>"No matching results"</code>, then prints all rows.</li>
+              <li><strong>Manual Mismatch:</strong> <code>14a.php</code> inserts into <code>librarys.book</code> while <code>14b.php</code> queries <code>student.library</code>; both use removed <code>mysql_connect()</code>.</li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h3>Book Entry &amp; Search Flow</h3>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PHP MySQL book library insert and search flow">
+                <rect x="8" y="10" width="160" height="48" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="88" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">14a.html → 14a.php</text>
+                <text x="88" y="45" text-anchor="middle" font-size="8" fill="var(--text-secondary)">Acc_no, Title, Author, Ed, Pub</text>
+
+                <rect x="8" y="70" width="160" height="48" rx="6" fill="var(--svg-node-fill)" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <text x="88" y="89" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">14b.html → 14b.php</text>
+                <text x="88" y="105" text-anchor="middle" font-size="8" fill="var(--text-secondary)">Title → LIKE '%Title%'</text>
+
+                <line x1="168" y1="34" x2="216" y2="54" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+                <line x1="168" y1="94" x2="216" y2="74" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>
+
+                <rect x="218" y="34" width="96" height="58" rx="6" fill="var(--status-err-bg)" stroke="var(--status-err-text)" stroke-width="1.5"/>
+                <text x="266" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="var(--status-err-text)">mysql_connect()</text>
+                <text x="266" y="71" text-anchor="middle" font-size="8" fill="var(--status-err-text)">Fatal Error</text>
+                <text x="266" y="83" text-anchor="middle" font-size="8" fill="var(--status-err-text)">Line 3 (PHP 8.3)</text>
+
+                <line x1="314" y1="63" x2="332" y2="63" stroke="var(--border-subtle)" stroke-dasharray="3,3" stroke-width="1.5"/>
+
+                <rect x="334" y="34" width="78" height="58" rx="6" fill="var(--svg-muted-fill)" stroke="var(--border-subtle)" stroke-dasharray="3,3" stroke-width="1.5"/>
+                <text x="373" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-secondary)">MySQL</text>
+                <text x="373" y="70" text-anchor="middle" font-size="7.5" fill="var(--text-secondary)">librarys.book</text>
+                <text x="373" y="82" text-anchor="middle" font-size="7.5" fill="var(--text-secondary)">student.library</text>
+              </svg>
+            </div>
+            <p class="diagram-caption">Static forms <code>14a.html</code> &amp; <code>14b.html</code> post to PHP handlers that fail at <code>mysql_connect()</code>.</p>
+          </section>
+
+          <section class="section-box">
+            <h3>Procedure / Key Logic</h3>
+            <ol>
+              <li><strong>14a:</strong> Form collects 5 book fields and posts to <code>14a.php</code>, which inserts into <code>book</code> and echoes success.</li>
+              <li><strong>14b:</strong> Form posts <code>Title</code> to <code>14b.php</code>, which queries <code>library</code> and prints tab-delimited columns.</li>
+            </ol>
+          </section>
+
+          <section class="section-box">
+            <h3>Output &amp; Observations</h3>
+            <pre>POST /14a.php (Acc_no=101, Title=Web Programming, ...) → HTTP/1.0 500 Internal Server Error
+POST /14b.php (Title=Web) → HTTP/1.0 500 Internal Server Error
+[Server Log]: PHP Fatal error: Uncaught Error: Call to undefined function mysql_connect()
+  in &lt;src&gt;/14a.php:3 and &lt;src&gt;/14b.php:3</pre>
+            <p class="result-line"><strong>Result:</strong> Unsuccessful on PHP 8.3.6 (<code>mysql_connect()</code> undefined, no MySQL server). Static forms <code>14a.html</code> &amp; <code>14b.html</code> render cleanly.</p>
+          </section>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      const printBtn = document.getElementById('printBtn');
+      const mobileTocBtn = document.getElementById('mobileTocBtn');
+      const mobileTocPanel = document.getElementById('mobileTocPanel');
+      const desktopTocList = document.getElementById('desktopTocList');
+      const mobileTocList = document.getElementById('mobileTocList');
+      const sheets = Array.from(document.querySelectorAll('.experiment-sheet'));
+
+      // Theme persistence
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        themeIcon.textContent = isDark ? '☀️' : '🌙';
+        themeLabel.textContent = isDark ? 'Light' : 'Dark';
+        try { localStorage.setItem('lab-theme', theme); } catch (e) {}
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem('lab-theme'); } catch (e) { return null; }
+      })();
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+      themeToggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      // Print / PDF
+      printBtn.addEventListener('click', () => window.print());
+
+      // Build TOC for both desktop sidebar and mobile panel
+      function buildToc(targetList, closeOnClick) {
+        sheets.forEach((sheet) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.className = 'toc-link';
+          a.href = '#' + sheet.id;
+
+          const label = document.createElement('span');
+          label.textContent = sheet.dataset.toc;
+
+          const dot = document.createElement('span');
+          dot.className = 'dot dot-' + sheet.dataset.status;
+          dot.title = sheet.dataset.status === 'ok' ? 'Executed' : (sheet.dataset.status === 'warn' ? 'Runtime Error' : 'Unsuccessful');
+
+          a.appendChild(label);
+          a.appendChild(dot);
+
+          if (closeOnClick) {
+            a.addEventListener('click', () => {
+              mobileTocPanel.classList.remove('open');
+              mobileTocBtn.setAttribute('aria-expanded', 'false');
+            });
+          }
+
+          li.appendChild(a);
+          targetList.appendChild(li);
+        });
+      }
+
+      buildToc(desktopTocList, false);
+      buildToc(mobileTocList, true);
+
+      mobileTocBtn.addEventListener('click', () => {
+        const isOpen = mobileTocPanel.classList.toggle('open');
+        mobileTocBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Highlight active experiment in desktop TOC
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = '#' + entry.target.id;
+              document.querySelectorAll('.toc-link').forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+
+        sheets.forEach((s) => observer.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>
